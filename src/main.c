@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "vector.h"
+#include "constants.h"
 
 void drawGrid() {
     return;
@@ -12,9 +13,11 @@ void drawFunction() {
 int main() {
     vector points;
     vinit(&points, sizeof(float));
+    struct numeric n = init();
 
-    InitWindow(1920, 1080, "something");
-    SetTargetFPS(60);
+    InitWindow(n.SCREEN_WIDTH, n.SCREEN_HEIGHT, "something");
+    ToggleFullscreen();
+    SetTargetFPS(n.FPS);
 
     while (!WindowShouldClose()) {
         BeginDrawing();
