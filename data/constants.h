@@ -11,17 +11,26 @@ struct numeric {
     int y0;
 
     int FPS;
+    float thickness;
+    int gap;
+    int markerSize;
+    float markerThickness;
 };
 
-static inline struct numeric init(void) {
-    struct numeric n;
-    n.SCREEN_WIDTH = GetScreenWidth();
-    n.SCREEN_HEIGHT = GetScreenHeight();
+extern struct numeric n;
+
+static inline void numericInit() {
+    n.SCREEN_WIDTH = 1920;
+    n.SCREEN_HEIGHT = 1080;
+    
     n.x0 = n.SCREEN_WIDTH / 2;
     n.y0 = n.SCREEN_HEIGHT / 2;
-    n.FPS = 60;
 
-    return n;
+    n.FPS = 60;
+    n.thickness = 4.0f;
+    n.gap = 50;
+    n.markerSize = 5;
+    n.markerThickness = 3.0f;
 }
 
 #endif
