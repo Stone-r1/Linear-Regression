@@ -96,7 +96,15 @@ void drawFunction(vector* vec) {
     }
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    size_t defaultGuessNum = n.defaultGuess;
+    if (argc > 1) {
+        defaultGuessNum = (size_t)atoi(argv[1]);
+        if (defaultGuessNum == 0) {
+            defaultGuessNum = n.defaultGuess;
+        }
+    }
+
     vector points;
     guessSys sys;
     srand(time(NULL));
@@ -104,12 +112,12 @@ int main() {
     vinit(&points, sizeof(Vector2));
     numericInit();
 
-    InitWindow(n.SCREEN_WIDTH, n.SCREEN_HEIGHT, "something");
+    InitWindow(n.SCREEN_WIDTH, n.SCREEN_HEIGHT, "");
     SetTargetFPS(n.FPS);
 
     generateFunctionPoints(&points);
 
-    guessInit(&sys, 100, &points);
+    guessInit(&sys, defaultGuessNum, &points);
     guessStart(&sys);
     
     while (!WindowShouldClose()) {

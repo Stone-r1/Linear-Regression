@@ -2,6 +2,7 @@
 #define CONSTANTS_H
 
 #include "raylib.h"
+#include <stddef.h>
 
 struct numeric {
     int SCREEN_WIDTH;
@@ -19,6 +20,7 @@ struct numeric {
 
     int nanoSecSleepTime;
     int guessCircleRadius;
+    size_t defaultGuess;
 };
 
 extern struct numeric n;
@@ -39,6 +41,7 @@ static inline void numericInit() {
 
     n.nanoSecSleepTime = 100000000;
     n.guessCircleRadius = 5;
+    n.defaultGuess = 100;
 }
 
 #endif

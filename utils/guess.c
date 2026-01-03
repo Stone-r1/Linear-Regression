@@ -37,8 +37,7 @@ static void* guessWorker(void* arg) {
         sys->array[idx].x = (float)(rand() % (n.x0 + n.x0 - 1) - n.x0); 
         pthread_mutex_unlock(&sys->mutexes[idx]);
 
-        sys->lastIndex = idx;
-        idx++;
+        sys->lastIndex = ++idx;
 
         struct timespec ts = {0, n.nanoSecSleepTime};
         nanosleep(&ts, NULL);

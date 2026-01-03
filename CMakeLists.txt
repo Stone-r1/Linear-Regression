@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.12)
-project(smth C)
+project(regr C)
 
 set(CMAKE_C_STANDARD 23)
 find_package(raylib REQUIRED)
