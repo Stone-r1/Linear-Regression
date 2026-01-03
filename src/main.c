@@ -1,8 +1,11 @@
 #include "raylib.h"
 #include "vector.h"
 #include "constants.h"
+#include "guess.h"
 
 #include <stdlib.h>
+#include <time.h>
+#include <pthread.h>
 
 struct numeric n;
 
@@ -59,7 +62,7 @@ void generateFunctionPoints(vector* vec) {
     float xMin = -n.x0;
     float xMax = n.SCREEN_WIDTH - n.x0;
 
-    for (float x = xMin; x <= xMax; x += 0.1f) {
+    for (float x = xMin; x <= xMax; x += 1.0f) {
         float y = 5 * x + 10; // REFACTOR ME
 
         if (y < -n.y0 || y > n.SCREEN_HEIGHT - n.y0) {
@@ -95,22 +98,29 @@ void drawFunction(vector* vec) {
 
 int main() {
     vector points;
+    guessSys sys;
+    srand(time(NULL));
 
     vinit(&points, sizeof(Vector2));
     numericInit();
 
     InitWindow(n.SCREEN_WIDTH, n.SCREEN_HEIGHT, "something");
-    ToggleFullscreen();
     SetTargetFPS(n.FPS);
 
     generateFunctionPoints(&points);
+
+    guessInit(&sys, 100, &points);
+    guessStart(&sys);
+    
     while (!WindowShouldClose()) {
         BeginDrawing();
             ClearBackground(RAYWHITE);
             drawGrid();
             drawFunction(&points);
+            guessDraw(&sys); 
         EndDrawing();
     }
 
+    guessStop(&sys);
     CloseWindow();
 }

@@ -7,6 +7,7 @@ find_package(raylib REQUIRED)
 set (SOURCES
     src/main.c
     utils/vector.c
+    utils/guess.c
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES})
