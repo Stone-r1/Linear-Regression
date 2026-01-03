@@ -14,5 +14,6 @@ void vinit(vector* vec, size_t elementSize);
 void push_back(vector* vec, void* element);
 void* vget(vector* vec, size_t index);
 void vfree(vector* vec);
+void reserve(vector* vec, size_t capacity);
 
 #endif

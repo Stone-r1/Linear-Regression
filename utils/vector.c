@@ -34,3 +34,8 @@ void vfree(vector* vec) {
     vec->capacity = 0;
     vec->elementSize = 0;
 }
+
+void reserve(vector* vec, size_t capacity) {
+    vec->capacity = capacity;
+    vec->data = realloc(vec->data, capacity * vec->elementSize);
+}
